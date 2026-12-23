@@ -865,17 +865,55 @@ body.lb-open .scroll-progress { visibility: hidden; }
 @media (min-width: 1280px) {
   body { padding-bottom: 32px; }
   .sticky-bar { display: none; }
-  .wrap { width: min(1120px, calc(100% - 80px)); padding-right: 96px; }
+  .wrap { width: min(1120px, calc(100% - 80px)); padding-right: 196px; }
   .fab {
     display: grid;
-    gap: 10px;
+    gap: 6px;
     position: fixed;
-    right: 18px;
-    bottom: 18px;
+    right: 20px;
+    bottom: 20px;
     z-index: 18;
+    width: 168px;
+    padding: 8px;
+    border-radius: 22px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
   }
   .site-footer { padding-bottom: 48px; }
-  .fab .btn { min-width: 148px; box-shadow: var(--shadow); }
+  .fab .btn {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 12px 6px 6px;
+    justify-content: flex-start;
+    gap: 10px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    box-shadow: none;
+  }
+  .fab .btn:hover { transform: none; }
+  .fab-ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .fab-ico svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .fab .btn-facebook .fab-ico svg { fill: currentColor; stroke: none; }
+  .fab .btn-call { border: 0; }
+  .fab .btn-call:hover { border-color: transparent; }
   .toast { bottom: 24px; }
 }
 
