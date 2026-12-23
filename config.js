@@ -45,11 +45,9 @@ window.SC_CONFIG = {
   contact: {
     /**
      * แก้เบอร์โทรที่นี่
-     * ตอนนี้เป็น placeholder ตามที่ขอ: 086-316-7XXX
-     * จากประกาศ RentHub เบอร์เต็มคือ 086-316-7479 — ใส่เมื่อพร้อมเผยแพร่
      */
-    phoneDisplay: "086-316-7XXX",
-    phoneTel: "0863167XXX", // ใส่ตัวเลขอย่างเดียว เช่น 0863167479
+    phoneDisplay: "086-316-7479",
+    phoneTel: "0863167479", // ใส่ตัวเลขอย่างเดียว
 
     lineUrl: "https://line.me/R/ti/p/@196jwngl",
     lineId: "@196jwngl",
