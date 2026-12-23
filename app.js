@@ -556,7 +556,7 @@
   }
 
   function updateSpy() {
-    var ids = ["gallery", "plan", "price", "calc", "map", "faq"];
+    var ids = ["gallery", "plan", "price", "map", "faq"];
     var current = "";
     ids.forEach(function (id) {
       var el = document.getElementById(id);
