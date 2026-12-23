@@ -36,6 +36,8 @@
   ตอนนี้เป็น `https://line.me/R/ti/p/@196jwngl` และ `@196jwngl`
 - อีเมล: `contact.email`  
   ตอนนี้เป็น `scapartment360@gmail.com`
+- Facebook: `contact.facebookUrl` และ `contact.facebookName`  
+  ตอนนี้เป็นเพจ Sc.อพาร์ทเม้นท์
 - มัดจำ: `pricing.depositMonths`  
   ตอนนี้เป็น `3` คือมัดจำ 3 เดือนของค่าเช่าห้องนั้น
 - ระดับห้อง: `roomLevels` เปิด/ปิดด้วย `enabled` และใส่ราคาจริง ห้ามเดาราคา
