@@ -648,11 +648,11 @@ legend { font-weight: 600; margin-bottom: 10px; }
 .contact-go { color: var(--gold-hover); font-size: 1.05rem; }
 .contact-actions { margin-top: 18px; }
 .contact-form {
-  border: 1px solid var(--gold-line);
+  border: 1px solid var(--line);
   border-radius: 24px;
   padding: 22px 18px;
-  background: var(--ink);
-  color: var(--ivory);
+  background: var(--paper);
+  color: var(--ink);
   display: grid;
   gap: 14px;
 }
@@ -662,12 +662,12 @@ legend { font-weight: 600; margin-bottom: 10px; }
   justify-content: space-between;
   gap: 12px;
 }
-.contact-form h3 { margin: 0; color: var(--ivory); }
-.contact-form-mail { color: var(--gold-num); }
+.contact-form h3 { margin: 0; color: var(--ink); }
+.contact-form-mail { color: var(--gold-hover); }
 .contact-fields { display: grid; gap: 12px; }
 .contact-form label { display: grid; gap: 6px; }
 .contact-form label span {
-  color: var(--gold-num);
+  color: var(--gold-hover);
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -676,28 +676,27 @@ legend { font-weight: 600; margin-bottom: 10px; }
 .contact-form input,
 .contact-form textarea {
   width: 100%;
-  border: 1px solid rgba(223, 204, 167, 0.28);
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(247, 244, 238, 0.04);
-  color: var(--ivory);
+  background: var(--bg);
+  color: var(--ink);
   padding: 12px 14px;
 }
 .contact-form textarea { resize: vertical; min-height: 110px; }
 .contact-form input::placeholder,
-.contact-form textarea::placeholder { color: rgba(247, 244, 238, 0.46); }
+.contact-form textarea::placeholder { color: var(--muted); }
 .contact-form input:focus,
 .contact-form textarea:focus {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
-.contact-form .note { color: rgba(247, 244, 238, 0.72); margin: 0; }
+.contact-form .note { color: var(--muted); margin: 0; }
 .contact-form-foot {
   display: grid;
   gap: 12px;
 }
 .contact-form .btn-call {
   justify-self: start;
-  border-color: var(--gold-line);
 }
 .site-footer {
   margin-top: 24px;
