@@ -5,8 +5,27 @@
   var requested = new URLSearchParams(location.search).get("lang");
   if (requested === "en" || requested === "jp" || requested === "th") lang = requested;
   var galleryCat = "room";
+  var nearbyCat = "shop";
+  var planZone = "sleep";
+  var viewTime = "";
   var lightboxIndex = 0;
   var visiblePhotos = [];
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lastQuote = { rent: 0, advance: 0, total: 0 };
+  var counted = false;
+  var touchX = 0;
+  var videoReady = false;
+
+  var amenityIcons = {
+    wifi: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5c4-4 10-4 14 0"/><path d="M8 15.5c2.4-2.3 5.6-2.3 8 0"/><circle cx="12" cy="18.5" r="1"/></svg>',
+    parking: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 16V8h4a3 3 0 0 1 0 6H9"/></svg>',
+    motoParking: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="17.5" cy="16.5" r="2.5"/><path d="M9 16.5h5l2-5h3M8 11.5h4l-2 5"/></svg>',
+    lift: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8v8M9.5 10.5 12 8l2.5 2.5M9.5 13.5 12 16l2.5-2.5"/></svg>',
+    cctv: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h11l5-3v10l-5-3H4z"/><path d="M7 14v4h5"/></svg>',
+    security: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.2 7 8.5 4-1.3 7-4 7-8.5V6z"/></svg>',
+    keycard: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 12h5"/></svg>',
+    fingerprint: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v3a4 4 0 0 1-4 4"/><path d="M8 11a4 4 0 0 1 8 0v2"/><path d="M6 12a6 6 0 0 1 12 0"/><path d="M12 17v2"/></svg>',
+  };
 
   function t(key) {
     return dict[lang][key];
@@ -34,6 +53,7 @@
     setMeta("description", config.seo.description[lang]);
     setMeta("og:title", config.seo.title[lang], true);
     setMeta("og:description", config.seo.description[lang], true);
+    moveLangPill();
   }
 
   function setMeta(name, content, isProp) {
@@ -89,6 +109,26 @@
     document.getElementById("jsonld").textContent = JSON.stringify(ld);
   }
 
+  function fillAskNote() {
+    var el = document.getElementById("calcAsk");
+    if (!el) return;
+    el.textContent = "";
+    el.appendChild(document.createTextNode(t("askBefore")));
+    var tel = document.createElement("a");
+    tel.className = "js-tel";
+    tel.href = "tel:" + config.contact.phoneTel;
+    tel.textContent = config.contact.phoneDisplay;
+    el.appendChild(tel);
+    el.appendChild(document.createTextNode(t("askMid")));
+    var line = document.createElement("a");
+    line.className = "js-line";
+    line.href = config.contact.lineUrl;
+    line.target = "_blank";
+    line.rel = "noopener";
+    line.textContent = config.contact.lineId;
+    el.appendChild(line);
+  }
+
   function bindContact() {
     document.querySelectorAll(".js-line").forEach(function (el) {
       el.setAttribute("href", config.contact.lineUrl);
@@ -104,6 +144,16 @@
     emailLink.setAttribute("href", "mailto:" + config.contact.email);
     document.getElementById("footerText").textContent =
       config.name[lang] + " · " + config.address[lang];
+    fillAskNote();
+    var rooms = config.gallery.filter(function (item) {
+      return item.category === "room";
+    });
+    if (rooms[0]) {
+      document.getElementById("heroPhoto").alt = rooms[0].alt[lang];
+    }
+    if (rooms[1]) {
+      document.getElementById("heroPhotoSub").alt = rooms[1].alt[lang];
+    }
   }
 
   function renderGallery() {
@@ -115,10 +165,11 @@
     visiblePhotos.forEach(function (item, index) {
       var btn = document.createElement("button");
       btn.type = "button";
+      if (index === 0) btn.className = "is-feature";
       var img = document.createElement("img");
       img.src = item.src;
       img.alt = item.alt[lang];
-      img.loading = "lazy";
+      img.loading = index === 0 ? "eager" : "lazy";
       img.width = 1152;
       img.height = 864;
       btn.appendChild(img);
@@ -127,6 +178,7 @@
       });
       grid.appendChild(btn);
     });
+    moveTabPill();
   }
 
   function openLightbox(index) {
@@ -135,6 +187,8 @@
     var photo = visiblePhotos[lightboxIndex];
     document.getElementById("lbImage").src = photo.src;
     document.getElementById("lbImage").alt = photo.alt[lang];
+    document.getElementById("lbCount").textContent =
+      lightboxIndex + 1 + " / " + visiblePhotos.length;
     box.hidden = false;
     box.classList.add("open");
     document.body.classList.add("lb-open");
@@ -152,15 +206,28 @@
     openLightbox(lightboxIndex);
   }
 
+  function nearbyMeters(place) {
+    var label = (place.distanceLabel && (place.distanceLabel.th || place.distanceLabel.en)) || "";
+    var n = parseFloat(String(label).replace(",", "."));
+    if (!isFinite(n)) return 0;
+    return /กม|km/i.test(label) ? n * 1000 : n;
+  }
+
   function renderPrice() {
     var depositText =
-      typeof config.pricing.depositAmount === "number"
-        ? money(config.pricing.depositAmount) + " " + (lang === "en" ? "THB" : lang === "jp" ? "バーツ" : "บาท")
-        : t("inquire");
+      Number(config.pricing.depositMonths) > 0
+        ? t("depositValue")
+        : typeof config.pricing.depositAmount === "number"
+          ? money(config.pricing.depositAmount) + " " + (lang === "en" ? "THB" : lang === "jp" ? "バーツ" : "บาท")
+          : t("inquire");
     var html = "";
     html += stat(t("roomType"), t("studio"));
     html += stat(t("yearly"), t("yearlyRange"));
-    html += stat(t("shortTerm"), t("month1") + " " + money(config.pricing.shortTerm[1]) + " · " + t("month3") + " " + money(config.pricing.shortTerm[3]) + " · " + t("month6") + " " + money(config.pricing.shortTerm[6]));
+    html += stat(
+      t("shortTerm"),
+      t("month1") + " " + money(config.pricing.shortTerm[1]) + " · " + t("month3") + " " + money(config.pricing.shortTerm[3]) + " · " + t("month6") + " " + money(config.pricing.shortTerm[6]),
+      true
+    );
     html += stat(t("advance"), t("advanceValue"));
     html += stat(t("deposit"), depositText);
     html += stat(t("electric"), config.pricing.electricPerUnit + " " + t("unit"));
@@ -168,45 +235,107 @@
     html += stat(t("internet"), t("wifiFree"));
     document.getElementById("priceGrid").innerHTML = html;
 
+    renderNearby();
+
     document.getElementById("amenityList").innerHTML = config.amenities
       .filter(function (item) {
         return item.enabled;
       })
       .map(function (item) {
-        return '<span class="chip">' + dict[lang].amenity[item.id] + "</span>";
-      })
-      .join("");
-
-    var nearHtml = config.nearby
-      .map(function (place) {
         return (
-          '<div class="stat"><b>' +
-          place.name[lang] +
-          "</b>" +
-          place.distanceLabel[lang] +
-          "<br>" +
-          place.time[lang] +
-          "</div>"
+          '<div class="amenity">' +
+          (amenityIcons[item.id] || "") +
+          "<span>" +
+          dict[lang].amenity[item.id] +
+          "</span></div>"
         );
       })
       .join("");
-    document.getElementById("nearList").innerHTML = nearHtml;
-    document.getElementById("travelList").innerHTML = nearHtml;
+
+    document.getElementById("travelList").innerHTML = nearbyHtml(config.nearby);
   }
 
-  function stat(label, value) {
-    return '<div class="stat"><span>' + label + "</span><b>" + value + "</b></div>";
+  function nearbyHtml(places) {
+    var meters = places.map(nearbyMeters);
+    var maxM = Math.max.apply(null, meters.concat([1]));
+    return places
+      .map(function (place, i) {
+        var width = Math.max(12, Math.round((meters[i] / maxM) * 100));
+        return (
+          '<article class="near-item"><header><b>' +
+          place.name[lang] +
+          '</b><span class="dist">' +
+          place.distanceLabel[lang] +
+          '</span></header><div class="meter"><i style="width:' +
+          width +
+          '%"></i></div><p class="note">' +
+          place.time[lang] +
+          "</p></article>"
+        );
+      })
+      .join("");
+  }
+
+  function renderNearby() {
+    var places =
+      nearbyCat === "commute"
+        ? config.nearby
+        : config.nearby.filter(function (place) {
+            return place.category === nearbyCat;
+          });
+    document.getElementById("nearList").innerHTML = nearbyHtml(places);
+    document.querySelectorAll("#nearTabs [data-near]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-near") === nearbyCat ? "true" : "false");
+    });
+  }
+
+  function stat(label, value, short) {
+    return (
+      '<div class="stat' +
+      (short ? " is-short" : "") +
+      '"><span>' +
+      label +
+      "</span><b>" +
+      value +
+      "</b></div>"
+    );
   }
 
   function fillLevels() {
     var select = document.getElementById("levelSelect");
     var current = select.value;
-    select.innerHTML = window.SC_CALC.enabledLevels(config)
+    var levels = window.SC_CALC.enabledLevels(config);
+    select.innerHTML = levels
       .map(function (level) {
         return '<option value="' + level.id + '">' + level.name[lang] + "</option>";
       })
       .join("");
     if (current) select.value = current;
+    if (!select.value && levels[0]) select.value = levels[0].id;
+    var months = Number(document.getElementById("contractSelect").value) || 1;
+    document.getElementById("levelPills").innerHTML = levels
+      .map(function (level) {
+        var rent = window.SC_CALC.quote(config, level.id, months).rent;
+        return (
+          '<button type="button" data-level="' +
+          level.id +
+          '" aria-pressed="' +
+          (select.value === level.id ? "true" : "false") +
+          '">' +
+          level.name[lang] +
+          " · " +
+          money(rent) +
+          "</button>"
+        );
+      })
+      .join("");
+  }
+
+  function syncContractPills() {
+    var value = document.getElementById("contractSelect").value;
+    document.querySelectorAll("#contractPills [data-contract]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-contract") === value ? "true" : "false");
+    });
   }
 
   function currentQuote() {
@@ -217,15 +346,36 @@
     );
   }
 
+  function animateNumber(el, from, to) {
+    if (!el) return;
+    if (reduceMotion || from === to) {
+      el.textContent = money(to);
+      return;
+    }
+    var start = performance.now();
+    var dur = 420;
+    function tick(now) {
+      var p = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = money(Math.round(from + (to - from) * eased));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
   function renderCalc() {
     var q = currentQuote();
     var depositText = q.deposit == null ? t("inquire") : money(q.deposit);
-    var totalText = q.total == null ? money(q.advance) + " + " + t("inquire") : money(q.total);
     var html = "";
-    html += stat(t("monthlyRent"), money(q.rent));
-    html += stat(t("advancePay"), money(q.advance));
+    html += '<div class="stat"><span>' + t("monthlyRent") + '</span><b class="num" id="calcRent">' + money(q.rent) + "</b></div>";
+    html += '<div class="stat"><span>' + t("advancePay") + '</span><b class="num" id="calcAdvance">' + money(q.advance) + "</b></div>";
     html += stat(t("deposit"), depositText);
-    html += '<div class="total"><span>' + t("estimateTotal") + "</span><b>" + totalText + "</b></div>";
+    html +=
+      '<div class="total"><span>' +
+      t("estimateTotal") +
+      '</span><b id="calcTotal">' +
+      (q.total == null ? money(q.advance) + " + " + t("inquire") : money(q.total)) +
+      "</b></div>";
     html +=
       '<p class="note">' +
       t("electric") +
@@ -246,6 +396,13 @@
     if (q.deposit == null) html += '<p class="note">' + t("depositPending") + "</p>";
     if (q.yearlyNote) html += '<p class="note">' + t("yearlyStartNote") + "</p>";
     document.getElementById("calcResult").innerHTML = html;
+    if (lastQuote.rent) {
+      animateNumber(document.getElementById("calcRent"), lastQuote.rent, q.rent);
+      animateNumber(document.getElementById("calcAdvance"), lastQuote.advance, q.advance);
+      if (q.total != null) animateNumber(document.getElementById("calcTotal"), lastQuote.total, q.total);
+    }
+    lastQuote = { rent: q.rent, advance: q.advance, total: q.total == null ? q.advance : q.total };
+    syncContractPills();
   }
 
   function lineSummary() {
@@ -262,13 +419,107 @@
       t("lineMsgTotal") + ": " + (q.total == null ? money(q.advance) + " + " + t("inquire") : money(q.total)),
       t("lineMsgUtil"),
     ];
+    var month = document.getElementById("moveInMonth").value;
+    if (month) lines.push(t("lineMsgMoveIn") + ": " + month);
+    if (viewTime) {
+      var viewLabel =
+        viewTime === "morning" ? t("viewMorning") : viewTime === "afternoon" ? t("viewAfternoon") : t("viewEvening");
+      lines.push(t("lineMsgView") + ": " + viewLabel);
+    }
+    lines.push(t("lineMsgViewAsk"));
     return lines.join("\n");
+  }
+
+  function safeHttpUrl(value) {
+    var raw = String(value || "").trim();
+    if (!raw) return "";
+    try {
+      var url = new URL(raw, location.href);
+      if (url.protocol === "https:" || url.protocol === "http:") return url.href;
+    } catch (err) {}
+    return "";
+  }
+
+  function youtubeId(url) {
+    var match = String(url).match(
+      /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
+    );
+    return match ? match[1] : "";
+  }
+
+  function renderVideoTour() {
+    var box = document.getElementById("videoTour");
+    var url = safeHttpUrl(config.videoTourUrl);
+    box.hidden = !url;
+    if (!url) {
+      document.getElementById("videoFrame").hidden = true;
+      document.getElementById("videoFrame").innerHTML = "";
+      videoReady = false;
+    }
+  }
+
+  function playVideoTour() {
+    var url = safeHttpUrl(config.videoTourUrl);
+    var frame = document.getElementById("videoFrame");
+    if (!url) return;
+    if (!videoReady) {
+      var yt = youtubeId(url);
+      if (yt) {
+        frame.innerHTML =
+          '<iframe src="https://www.youtube-nocookie.com/embed/' +
+          yt +
+          '?autoplay=1" title="' +
+          t("videoTour") +
+          '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+      } else {
+        frame.innerHTML = '<video controls playsinline preload="none" src="' + url + '"></video>';
+        frame.querySelector("video").play();
+      }
+      videoReady = true;
+    }
+    frame.hidden = false;
+  }
+
+  function selectPlanZone(zone) {
+    planZone = zone;
+    document.querySelectorAll("#floorPlan .plan-zone").forEach(function (el) {
+      var on = el.getAttribute("data-zone") === zone;
+      el.classList.toggle("is-on", on);
+      el.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var titles = { sleep: "zoneSleep", desk: "zoneDesk", bath: "zoneBath", balcony: "zoneBalcony" };
+    var texts = {
+      sleep: "zoneSleepText",
+      desk: "zoneDeskText",
+      bath: "zoneBathText",
+      balcony: "zoneBalconyText",
+    };
+    document.getElementById("planDetailTitle").textContent = t(titles[zone] || "zoneSleep");
+    document.getElementById("planDetailText").textContent = t(texts[zone] || "zoneSleepText");
+  }
+
+  function renderReviews() {
+    var link = document.getElementById("reviewsLink");
+    var url = safeHttpUrl(config.googleMapsReviewsUrl);
+    if (!url) {
+      link.hidden = true;
+      link.removeAttribute("href");
+      return;
+    }
+    link.hidden = false;
+    link.href = url;
   }
 
   function renderFaq() {
     document.getElementById("faqList").innerHTML = config.faq
       .map(function (item) {
-        return "<details><summary>" + item.q[lang] + "</summary><p>" + item.a[lang] + "</p></details>";
+        return (
+          "<details><summary>" +
+          item.q[lang] +
+          '</summary><div class="faq-body"><p>' +
+          item.a[lang] +
+          "</p></div></details>"
+        );
       })
       .join("");
   }
@@ -277,6 +528,83 @@
     document.getElementById("addressText").textContent = config.address[lang];
     document.getElementById("mapFrame").src = config.maps.embedUrl;
     document.getElementById("mapsLink").href = config.maps.directionsUrl;
+    renderReviews();
+  }
+
+  function moveLangPill() {
+    var order = { th: 0, en: 1, jp: 2 };
+    document.getElementById("langPill").style.transform = "translateX(" + order[lang] * 44 + "px)";
+  }
+
+  function moveTabPill() {
+    var selected = document.querySelector('.tabs [aria-selected="true"]');
+    var pill = document.getElementById("tabPill");
+    if (!selected || !pill) return;
+    pill.style.width = selected.offsetWidth + "px";
+    pill.style.transform = "translateX(" + (selected.offsetLeft - 4) + "px)";
+  }
+
+  function updateProgress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? (window.scrollY / max) * 100 : 0;
+    document.getElementById("scrollProgress").style.width = p + "%";
+  }
+
+  function updateSpy() {
+    var ids = ["gallery", "plan", "price", "calc", "map", "faq"];
+    var current = "";
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < 140) current = id;
+    });
+    document.querySelectorAll(".nav [data-spy]").forEach(function (link) {
+      link.classList.toggle("is-active", link.getAttribute("data-spy") === current);
+    });
+  }
+
+  function countUp() {
+    if (counted) return;
+    counted = true;
+    document.querySelectorAll("[data-count]").forEach(function (el) {
+      var target = Number(el.getAttribute("data-count"));
+      if (reduceMotion) {
+        el.textContent = String(target);
+        return;
+      }
+      var start = performance.now();
+      function tick(now) {
+        var p = Math.min(1, (now - start) / 900);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function setupReveal() {
+    var nodes = document.querySelectorAll(".reveal");
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      nodes.forEach(function (el) {
+        el.classList.add("is-in");
+      });
+      countUp();
+      return;
+    }
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          if (entry.target.id === "heroStats" || entry.target.closest("#top")) countUp();
+          io.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.16 }
+    );
+    nodes.forEach(function (el, i) {
+      el.style.transitionDelay = Math.min(i * 40, 160) + "ms";
+      io.observe(el);
+    });
   }
 
   function renderAll() {
@@ -284,11 +612,16 @@
     applySeo();
     bindContact();
     renderGallery();
+    renderVideoTour();
     renderPrice();
     fillLevels();
     renderCalc();
     renderFaq();
     renderMap();
+    selectPlanZone(planZone);
+    document.querySelectorAll("#viewTimePills [data-view]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-view") === viewTime ? "true" : "false");
+    });
     document.getElementById("lbClose").setAttribute("aria-label", t("close"));
     document.getElementById("lbPrev").setAttribute("aria-label", t("prev"));
     document.getElementById("lbNext").setAttribute("aria-label", t("next"));
@@ -311,6 +644,49 @@
     });
   });
 
+  document.getElementById("contractPills").addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-contract]");
+    if (!btn) return;
+    document.getElementById("contractSelect").value = btn.getAttribute("data-contract");
+    fillLevels();
+    renderCalc();
+  });
+  document.getElementById("nearTabs").addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-near]");
+    if (!btn) return;
+    nearbyCat = btn.getAttribute("data-near");
+    renderNearby();
+  });
+  document.getElementById("viewTimePills").addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-view]");
+    if (!btn) return;
+    var next = btn.getAttribute("data-view");
+    viewTime = viewTime === next ? "" : next;
+    document.querySelectorAll("#viewTimePills [data-view]").forEach(function (item) {
+      item.setAttribute("aria-pressed", item.getAttribute("data-view") === viewTime ? "true" : "false");
+    });
+  });
+  document.getElementById("videoTourBtn").addEventListener("click", playVideoTour);
+  document.getElementById("floorPlan").addEventListener("click", function (event) {
+    var zone = event.target.closest(".plan-zone");
+    if (zone) selectPlanZone(zone.getAttribute("data-zone"));
+  });
+  document.getElementById("floorPlan").addEventListener("keydown", function (event) {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    var zone = event.target.closest(".plan-zone");
+    if (!zone) return;
+    event.preventDefault();
+    selectPlanZone(zone.getAttribute("data-zone"));
+  });
+
+  document.getElementById("levelPills").addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-level]");
+    if (!btn) return;
+    document.getElementById("levelSelect").value = btn.getAttribute("data-level");
+    fillLevels();
+    renderCalc();
+  });
+
   document.getElementById("contractSelect").addEventListener("change", renderCalc);
   document.getElementById("levelSelect").addEventListener("change", renderCalc);
   document.getElementById("lbClose").addEventListener("click", closeLightbox);
@@ -323,6 +699,22 @@
   document.getElementById("lightbox").addEventListener("click", function (event) {
     if (event.target.id === "lightbox") closeLightbox();
   });
+  document.getElementById("lightbox").addEventListener(
+    "touchstart",
+    function (event) {
+      touchX = event.changedTouches[0].clientX;
+    },
+    { passive: true }
+  );
+  document.getElementById("lightbox").addEventListener(
+    "touchend",
+    function (event) {
+      var dx = event.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) < 40) return;
+      stepLightbox(dx < 0 ? 1 : -1);
+    },
+    { passive: true }
+  );
   document.addEventListener("keydown", function (event) {
     if (!document.getElementById("lightbox").classList.contains("open")) return;
     if (event.key === "Escape") closeLightbox();
@@ -336,25 +728,40 @@
     var openLine = function () {
       window.open(config.contact.lineUrl, "_blank", "noopener");
     };
+    function showToast(msg) {
+      status.hidden = false;
+      status.textContent = msg;
+      clearTimeout(showToast.tid);
+      showToast.tid = setTimeout(function () {
+        status.hidden = true;
+      }, 2600);
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
         function () {
-          status.hidden = false;
-          status.textContent = t("copied");
+          showToast(t("copied"));
           openLine();
         },
         function () {
-          status.hidden = false;
-          status.textContent = t("copyFail");
+          showToast(t("copyFail"));
           openLine();
         }
       );
     } else {
-      status.hidden = false;
-      status.textContent = t("copyFail");
+      showToast(t("copyFail"));
       openLine();
     }
   });
 
+  window.addEventListener("scroll", function () {
+    updateProgress();
+    updateSpy();
+  }, { passive: true });
+  window.addEventListener("resize", moveTabPill);
+
   renderAll();
+  setupReveal();
+  updateProgress();
+  updateSpy();
+  countUp();
 })();

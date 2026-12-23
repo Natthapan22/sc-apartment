@@ -6,7 +6,7 @@
  * 1) contact.phoneDisplay / contact.phoneTel
  * 2) contact.lineUrl / contact.lineId  (ตอนนี้เป็นลิงก์ LINE จริงแล้ว)
  *    contact.email
- * 3) pricing.depositAmount  (ใส่ตัวเลข หรือคง null เพื่อโชว์ "สอบถามเพิ่มเติม")
+ * 3) pricing.depositMonths  (มัดจำเป็นจำนวนเดือนของค่าเช่า)
  * 4) รูปใน public/images/ วางทับชื่อไฟล์เดิมได้เลย
  * 5) seo.siteUrl  ใส่โดเมนจริงหลัง deploy
  */
@@ -76,8 +76,7 @@ window.SC_CONFIG = {
     sizeSqm: 35,
     /**
      * ระดับห้องตั้งค่าได้ที่นี่
-     * ประกาศ RentHub ระบุช่วงราคาสัญญา 1 ปี 2,800–4,500 บาท และยังไม่แยกราคาห้องพัดลม/แอร์
-     * ถ้าจะแยกระดับ ให้เพิ่มรายการใน roomLevels แล้วใส่ราคาจริง
+     * ห้องพัดลม 3,000 บาท/เดือน · ห้องแอร์ 4,000 บาท/เดือน
      */
     yearlyRentMin: 2800,
     yearlyRentMax: 4500,
@@ -85,44 +84,31 @@ window.SC_CONFIG = {
 
   roomLevels: [
     {
-      id: "studio",
+      id: "fan",
       enabled: true,
-      name: {
-        th: "สตูดิโอ 35 ตร.ม.",
-        en: "Studio 35 sq.m.",
-        jp: "スタジオ 35㎡",
-      },
-      // ใช้ราคาเริ่มต้นของช่วง 2,800–4,500 สำหรับประมาณการสัญญารายปี
-      yearlyRent: 2800,
-      yearlyRentNote: true,
-      shortTerm: { 1: 5200, 3: 4800, 6: 4500 },
+      name: { th: "ห้องพัดลม", en: "Fan room", jp: "扇風機ルーム" },
+      yearlyRent: 3000,
+      yearlyRentNote: false,
+      shortTerm: { 1: 3000, 3: 3000, 6: 3000 },
     },
-    // ตัวอย่างเมื่อต้องการแยกระดับห้อง — เปิด enabled: true แล้วใส่ราคาจริง ห้ามเดาราคา
-    // {
-    //   id: "fan",
-    //   enabled: false,
-    //   name: { th: "ห้องพัดลม", en: "Fan room", jp: "扇風機ルーム" },
-    //   yearlyRent: 2800,
-    //   yearlyRentNote: false,
-    //   shortTerm: { 1: 5200, 3: 4800, 6: 4500 },
-    // },
-    // {
-    //   id: "air",
-    //   enabled: false,
-    //   name: { th: "ห้องแอร์", en: "Air-con room", jp: "エアコンルーム" },
-    //   yearlyRent: 4500,
-    //   yearlyRentNote: false,
-    //   shortTerm: { 1: 5200, 3: 4800, 6: 4500 },
-    // },
+    {
+      id: "air",
+      enabled: true,
+      name: { th: "ห้องแอร์", en: "Air-con room", jp: "エアコンルーム" },
+      yearlyRent: 4000,
+      yearlyRentNote: false,
+      shortTerm: { 1: 4000, 3: 4000, 6: 4000 },
+    },
   ],
 
   pricing: {
     advanceMonths: 2,
     /**
      * เงินประกัน / มัดจำ
-     * ใส่ตัวเลข เช่น 5000
-     * หรือคง null เพื่อแสดง "สอบถามเพิ่มเติม" (ตรงกับประกาศ RentHub: โทรสอบถาม)
+     * depositMonths: จำนวนเดือนของค่าเช่า เช่น 3
+     * depositAmount: ใช้เมื่อไม่ได้ตั้ง depositMonths — ใส่ตัวเลข หรือคง null เพื่อโชว์ "สอบถามเพิ่มเติม"
      */
+    depositMonths: 3,
     depositAmount: null,
     electricPerUnit: 7,
     waterPerUnit: 28,
@@ -157,6 +143,7 @@ window.SC_CONFIG = {
   nearby: [
     {
       id: "robinson",
+      category: "shop",
       distanceLabel: { th: "910 ม.", en: "910 m", jp: "910 m" },
       time: {
         th: "เดินประมาณ 12 นาที · รถประมาณ 3 นาที",
@@ -171,6 +158,7 @@ window.SC_CONFIG = {
     },
     {
       id: "central",
+      category: "shop",
       distanceLabel: { th: "2.1 กม.", en: "2.1 km", jp: "2.1 km" },
       time: {
         th: "รถประมาณ 6 นาที",
@@ -185,6 +173,7 @@ window.SC_CONFIG = {
     },
     {
       id: "ku",
+      category: "study",
       distanceLabel: { th: "4.7 กม.", en: "4.7 km", jp: "4.7 km" },
       time: {
         th: "รถประมาณ 12 นาที",
@@ -198,6 +187,11 @@ window.SC_CONFIG = {
       },
     },
   ],
+
+  // ใส่ลิงก์วิดีโอชมห้อง MP4 หรือ YouTube ถ้าว่างจะซ่อนปุ่ม
+  videoTourUrl: "",
+  // ใส่ลิงก์หน้ารีวิว Google Maps ถ้ามี ถ้าว่างปุ่มจะถูกซ่อน
+  googleMapsReviewsUrl: "",
 
   gallery: [
     {

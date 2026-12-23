@@ -18,8 +18,10 @@
     var rent = monthlyRent(level, contractMonths);
     var advanceMonths = Number(config.pricing.advanceMonths);
     var advance = rent * advanceMonths;
-    var deposit = config.pricing.depositAmount;
-    var depositNumber = typeof deposit === "number" ? deposit : null;
+    var depositMonths = Number(config.pricing.depositMonths);
+    var depositNumber = null;
+    if (depositMonths > 0) depositNumber = rent * depositMonths;
+    else if (typeof config.pricing.depositAmount === "number") depositNumber = config.pricing.depositAmount;
     var total = depositNumber == null ? null : advance + depositNumber;
     return {
       level: level,

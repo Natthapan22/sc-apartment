@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -32,17 +32,20 @@
   </head>
   <body>
     <a class="skip" href="#main" data-i18n="skip">ข้ามไปเนื้อหา</a>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <header class="site-header">
       <div class="wrap header-row">
         <a class="brand" href="#top" id="brandName">SC Apartment ศรีราชา</a>
         <nav class="nav" aria-label="หน้าหลัก">
-          <a href="#gallery" data-i18n="navGallery">รูปห้อง</a>
-          <a href="#price" data-i18n="navPrice">ราคา</a>
-          <a href="#calc" data-i18n="navCalc">คำนวณ</a>
-          <a href="#map" data-i18n="navMap">แผนที่</a>
-          <a href="#faq" data-i18n="navFaq">คำถาม</a>
+          <a href="#gallery" data-spy="gallery" data-i18n="navGallery">รูปห้อง</a>
+          <a href="#plan" data-spy="plan" data-i18n="navPlan">ผังห้อง</a>
+          <a href="#price" data-spy="price" data-i18n="navPrice">ราคา</a>
+          <a href="#calc" data-spy="calc" data-i18n="navCalc">คำนวณ</a>
+          <a href="#map" data-spy="map" data-i18n="navMap">แผนที่</a>
+          <a href="#faq" data-spy="faq" data-i18n="navFaq">คำถาม</a>
         </nav>
         <div class="lang" role="group" aria-label="ภาษา">
+          <span class="lang-pill" id="langPill" aria-hidden="true"></span>
           <button type="button" data-lang="th" aria-pressed="true">TH</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
           <button type="button" data-lang="jp" aria-pressed="false">JP</button>
@@ -52,105 +55,202 @@
 
     <main id="main">
       <section class="hero wrap" id="top">
-        <div class="hero-card">
+        <div class="hero-copy reveal">
           <p class="kicker" data-i18n="heroKicker">อพาร์ทเม้นท์ ศรีราชา</p>
           <h1 data-i18n="heroTitle">ห้องใหญ่ 35 ตร.ม. ใกล้โรบินสัน ศรีราชา</h1>
           <p class="lead" data-i18n="heroLead">หอพักสัญญาสั้น ศรีราชา · ฟรี Wi-Fi · หอพักใกล้ ม.เกษตร ศรีราชา</p>
-          <div class="pills">
-            <span class="pill" data-i18n="pillSize">ห้องใหญ่ 35 ตร.ม.</span>
-            <span class="pill" data-i18n="pillRobinson">ใกล้โรบินสัน ศรีราชา 910 ม.</span>
-            <span class="pill" data-i18n="pillShort">รับสัญญาสั้น 1–6 เดือน</span>
-            <span class="pill" data-i18n="pillWifi">เน็ตฟรี</span>
-          </div>
           <div class="hero-actions">
-            <a class="btn btn-line js-line" href="https://line.me/R/ti/p/@196jwngl" target="_blank" rel="noopener" data-i18n="ctaLine">แอด LINE สอบถาม/นัดดูห้อง</a>
+            <a class="btn btn-line js-line" href="https://line.me/R/ti/p/@196jwngl" target="_blank" rel="noopener" data-i18n="ctaLine">แอด LINE / เช็กห้องว่าง</a>
             <a class="btn btn-call js-tel" href="tel:0863167479" data-i18n="ctaCall">โทรเลย</a>
           </div>
           <p class="warn" id="placeholderWarn" hidden data-i18n="placeholderWarn"></p>
         </div>
+        <div class="hero-visual reveal">
+          <figure class="hero-main">
+            <img id="heroPhoto" src="public/images/room-01.jpg" alt="ภายในห้อง รูปที่ 1" width="1200" height="900" />
+          </figure>
+          <figure class="hero-sub">
+            <img id="heroPhotoSub" src="public/images/room-02.jpg" alt="ภายในห้อง รูปที่ 2" width="800" height="600" />
+          </figure>
+        </div>
+        <div class="hero-stats reveal" id="heroStats">
+          <div class="hero-stat">
+            <b class="num" data-count="35">35</b>
+            <span data-i18n="specSize">ตร.ม.</span>
+          </div>
+          <div class="hero-stat">
+            <b class="num">Studio</b>
+            <span data-i18n="specStudio">สตูดิโอ</span>
+          </div>
+          <div class="hero-stat">
+            <b class="num">1–6</b>
+            <span data-i18n="specShort">สัญญาสั้น 1–6 เดือน</span>
+          </div>
+          <div class="hero-stat">
+            <b class="num" data-count="910">910</b>
+            <span data-i18n="specRobinson">ม. โรบินสัน</span>
+          </div>
+          <div class="hero-stat">
+            <b class="num">Wi-Fi</b>
+            <span data-i18n="specWifi">Free Wi-Fi</span>
+          </div>
+        </div>
       </section>
 
-      <section class="wrap" id="gallery">
-        <div class="panel">
+      <section class="wrap reveal" id="gallery">
+        <div class="section-head">
           <h2 data-i18n="galleryTitle">แกลเลอรีรูปห้องพัก</h2>
           <p class="note" data-i18n="galleryNote"></p>
-          <div class="tabs" role="tablist">
-            <button type="button" role="tab" data-cat="room" aria-selected="true" data-i18n="tabRoom">ภายในห้อง</button>
-            <button type="button" role="tab" data-cat="exterior" aria-selected="false" data-i18n="tabExterior">ภายนอกอาคาร</button>
-          </div>
-          <div class="grid" id="galleryGrid"></div>
+        </div>
+        <div class="tabs" role="tablist">
+          <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
+          <button type="button" role="tab" data-cat="room" aria-selected="true" data-i18n="tabRoom">ภายในห้อง</button>
+          <button type="button" role="tab" data-cat="exterior" aria-selected="false" data-i18n="tabExterior">ภายนอกอาคาร</button>
+        </div>
+        <div class="bento" id="galleryGrid"></div>
+        <div class="video-tour" id="videoTour" hidden>
+          <button class="btn btn-ghost" type="button" id="videoTourBtn" data-i18n="videoTour">ชมวิดีโอห้อง</button>
+          <div class="video-frame" id="videoFrame" hidden></div>
         </div>
       </section>
 
-      <section class="wrap" id="price">
-        <div class="panel">
+      <section class="wrap reveal" id="plan">
+        <div class="section-head">
+          <h2 data-i18n="planTitle">ผังห้องสตูดิโอ 35 ตร.ม.</h2>
+          <p class="note" data-i18n="planNote">ผังตัวอย่างเพื่อให้เห็นสัดส่วนห้อง ไม่ใช่แปลนจริงของทุกห้อง</p>
+        </div>
+        <div class="plan-layout">
+          <svg class="floor-plan" id="floorPlan" viewBox="0 0 360 280" role="img" aria-labelledby="planTitleSvg">
+            <title id="planTitleSvg">Studio 35 sq.m. sample plan</title>
+            <rect x="8" y="8" width="344" height="264" rx="8" fill="#fff" stroke="#1F2933" stroke-width="2"/>
+            <g class="plan-zone is-on" data-zone="sleep" tabindex="0" role="button" aria-pressed="true">
+              <rect x="20" y="20" width="200" height="150" rx="6"/>
+              <text x="120" y="100" text-anchor="middle" data-i18n="zoneSleep">โซนนอน</text>
+            </g>
+            <g class="plan-zone" data-zone="desk" tabindex="0" role="button" aria-pressed="false">
+              <rect x="20" y="182" width="200" height="78" rx="6"/>
+              <text x="120" y="226" text-anchor="middle" data-i18n="zoneDesk">โต๊ะทำงาน</text>
+            </g>
+            <g class="plan-zone" data-zone="bath" tabindex="0" role="button" aria-pressed="false">
+              <rect x="232" y="20" width="108" height="150" rx="6"/>
+              <text x="286" y="100" text-anchor="middle" data-i18n="zoneBath">ห้องน้ำ</text>
+            </g>
+            <g class="plan-zone" data-zone="balcony" tabindex="0" role="button" aria-pressed="false">
+              <rect x="232" y="182" width="108" height="78" rx="6"/>
+              <text x="286" y="226" text-anchor="middle" data-i18n="zoneBalcony">ระเบียง</text>
+            </g>
+          </svg>
+          <aside class="plan-detail" id="planDetail">
+            <p class="kicker" data-i18n="planSample">ผังตัวอย่าง</p>
+            <h3 id="planDetailTitle">โซนนอน</h3>
+            <p class="note" id="planDetailText"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="wrap reveal" id="price">
+        <div class="section-head">
           <h2 data-i18n="priceTitle">ราคาและเงื่อนไข</h2>
-          <div class="price-grid" id="priceGrid"></div>
-          <h3 data-i18n="amenities">สิ่งอำนวยความสะดวก</h3>
-          <div class="chips" id="amenityList"></div>
-          <h3 data-i18n="nearby">สถานที่ใกล้เคียง</h3>
-          <div class="near-grid" id="nearList"></div>
         </div>
+        <div class="price-grid" id="priceGrid"></div>
+        <h3 data-i18n="amenities">สิ่งอำนวยความสะดวก</h3>
+        <div class="amenity-grid" id="amenityList"></div>
+        <h3 data-i18n="nearby">สถานที่ใกล้เคียง</h3>
+        <div class="choice-pills near-tabs" id="nearTabs">
+          <button type="button" data-near="shop" aria-pressed="true" data-i18n="nearShop">ช้อป–กิน</button>
+          <button type="button" data-near="study" aria-pressed="false" data-i18n="nearStudy">เรียน–ทำงาน</button>
+          <button type="button" data-near="commute" aria-pressed="false" data-i18n="nearCommute">การเดินทาง</button>
+        </div>
+        <div class="near-list" id="nearList"></div>
       </section>
 
-      <section class="wrap" id="calc">
-        <div class="panel">
+      <section class="wrap reveal" id="calc">
+        <div class="section-head">
           <h2 data-i18n="calcTitle">คำนวณค่าแรกเข้า</h2>
           <p class="note" data-i18n="calcLead"></p>
-          <form class="calc-form" id="calcForm">
-            <label>
-              <span data-i18n="contract">ระยะสัญญา</span>
-              <select id="contractSelect">
-                <option value="1" data-i18n="month1">1 เดือน</option>
-                <option value="3" data-i18n="month3">3 เดือน</option>
-                <option value="6" data-i18n="month6">6 เดือน</option>
-                <option value="12" data-i18n="yearContract">1 ปี</option>
-              </select>
-            </label>
-            <label>
-              <span data-i18n="roomLevel">ระดับห้อง</span>
-              <select id="levelSelect"></select>
-            </label>
-          </form>
-          <div class="result" id="calcResult"></div>
-          <button class="btn btn-line" type="button" id="sendLine" data-i18n="sendLine">ส่งรายละเอียดนี้สอบถามทาง LINE</button>
-          <p class="note" id="copyStatus" hidden></p>
         </div>
+        <div class="perk-strip" id="perkStrip">
+          <p class="kicker" data-i18n="perkTitle">ติดต่อตรงกับเจ้าของหอ</p>
+          <ul>
+            <li data-i18n="perkNoBroker">ไม่มีค่านายหน้า</li>
+            <li data-i18n="perkViewFirst">นัดดูห้องจริงก่อนโอน</li>
+            <li data-i18n="perkShort">คุยสัญญาสั้น 1/3/6 เดือนได้ตรง</li>
+          </ul>
+        </div>
+        <form class="calc-form" id="calcForm">
+          <fieldset>
+            <legend data-i18n="contract">ระยะสัญญา</legend>
+            <div class="choice-pills" id="contractPills">
+              <button type="button" data-contract="1" aria-pressed="true" data-i18n="month1">1 เดือน</button>
+              <button type="button" data-contract="3" aria-pressed="false" data-i18n="month3">3 เดือน</button>
+              <button type="button" data-contract="6" aria-pressed="false" data-i18n="month6">6 เดือน</button>
+              <button type="button" data-contract="12" aria-pressed="false" data-i18n="yearContract">1 ปี</button>
+            </div>
+            <select id="contractSelect" class="sr-only" tabindex="-1" aria-hidden="true">
+              <option value="1" data-i18n="month1">1 เดือน</option>
+              <option value="3" data-i18n="month3">3 เดือน</option>
+              <option value="6" data-i18n="month6">6 เดือน</option>
+              <option value="12" data-i18n="yearContract">1 ปี</option>
+            </select>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="roomLevel">ระดับห้อง</legend>
+            <div class="choice-pills" id="levelPills"></div>
+            <select id="levelSelect" class="sr-only" tabindex="-1" aria-hidden="true"></select>
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="moveInMonth">เดือนที่คาดว่าจะเข้าอยู่</legend>
+            <input id="moveInMonth" type="month" />
+          </fieldset>
+          <fieldset>
+            <legend data-i18n="viewTime">ช่วงเวลาสะดวกนัดดูห้อง</legend>
+            <div class="choice-pills" id="viewTimePills">
+              <button type="button" data-view="morning" aria-pressed="false" data-i18n="viewMorning">เช้า</button>
+              <button type="button" data-view="afternoon" aria-pressed="false" data-i18n="viewAfternoon">บ่าย</button>
+              <button type="button" data-view="evening" aria-pressed="false" data-i18n="viewEvening">เย็น</button>
+            </div>
+          </fieldset>
+        </form>
+        <div class="result" id="calcResult"></div>
+        <p class="note ask-note" id="calcAsk"></p>
+        <button class="btn btn-line" type="button" id="sendLine" data-i18n="sendLine">ส่งรายละเอียด/นัดดูห้องทาง LINE</button>
+        <p class="toast" id="copyStatus" hidden></p>
       </section>
 
-      <section class="wrap" id="map">
-        <div class="panel">
+      <section class="wrap reveal" id="map">
+        <div class="section-head">
           <h2 data-i18n="mapTitle">แผนที่และการเดินทาง</h2>
           <p id="addressText"></p>
-          <iframe
-            class="map-frame"
-            id="mapFrame"
-            title="Google Maps"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=13.161629756655485,100.92556302578474&z=16&output=embed"
-          ></iframe>
-          <p style="margin-top:12px">
-            <a class="btn btn-ghost" id="mapsLink" href="https://www.google.com/maps/dir/?api=1&destination=13.161629756655485,100.92556302578474" target="_blank" rel="noopener" data-i18n="openMaps">เปิดนำทางใน Google Maps</a>
-          </p>
-          <div class="near-grid" id="travelList"></div>
         </div>
+        <iframe
+          class="map-frame"
+          id="mapFrame"
+          title="Google Maps"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=13.161629756655485,100.92556302578474&z=16&output=embed"
+        ></iframe>
+        <p class="map-link">
+          <a class="btn btn-ghost" id="mapsLink" href="https://www.google.com/maps/dir/?api=1&destination=13.161629756655485,100.92556302578474" target="_blank" rel="noopener" data-i18n="openMaps">เปิดนำทางใน Google Maps</a>
+          <a class="btn btn-ghost" id="reviewsLink" href="#" target="_blank" rel="noopener" hidden data-i18n="readReviews">อ่านรีวิวบน Google Maps</a>
+        </p>
+        <div class="near-list" id="travelList"></div>
       </section>
 
-      <section class="wrap" id="faq">
-        <div class="panel">
+      <section class="wrap reveal" id="faq">
+        <div class="section-head">
           <h2 data-i18n="faqTitle">คำถามที่พบบ่อย</h2>
-          <div id="faqList"></div>
         </div>
+        <div class="faq-list" id="faqList"></div>
       </section>
 
-      <section class="wrap" id="contact">
-        <div class="panel">
+      <section class="wrap reveal" id="contact">
+        <div class="contact-card">
           <h2 data-i18n="contactTitle">ติดต่อสอบถาม</h2>
           <p id="contactPhone"></p>
           <p><a id="contactEmail" href="mailto:scapartment360@gmail.com">scapartment360@gmail.com</a></p>
           <div class="contact-actions">
-            <a class="btn btn-line js-line" href="https://line.me/R/ti/p/@196jwngl" target="_blank" rel="noopener" data-i18n="ctaLine">แอด LINE สอบถาม/นัดดูห้อง</a>
+            <a class="btn btn-line js-line" href="https://line.me/R/ti/p/@196jwngl" target="_blank" rel="noopener" data-i18n="ctaLine">แอด LINE / เช็กห้องว่าง</a>
             <a class="btn btn-call js-tel" href="tel:0863167479" data-i18n="ctaCall">โทรเลย</a>
           </div>
         </div>
@@ -175,6 +275,7 @@
       <button class="icon-btn lb-prev" type="button" id="lbPrev" aria-label="รูปก่อนหน้า">‹</button>
       <img id="lbImage" alt="" />
       <button class="icon-btn lb-next" type="button" id="lbNext" aria-label="รูปถัดไป">›</button>
+      <p class="lb-count" id="lbCount">1 / 1</p>
     </div>
 
     <script src="config.js"></script>
