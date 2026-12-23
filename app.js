@@ -145,6 +145,9 @@
     document.querySelectorAll(".js-tel").forEach(function (el) {
       el.setAttribute("href", "tel:" + config.contact.phoneTel);
     });
+    document.querySelectorAll(".js-facebook").forEach(function (el) {
+      el.setAttribute("href", config.contact.facebookUrl);
+    });
     document.getElementById("placeholderWarn").hidden = !isPlaceholderContact();
     document.getElementById("contactPhone").textContent = config.contact.phoneDisplay;
     document.getElementById("contactLineId").textContent = config.contact.lineId;

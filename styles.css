@@ -197,6 +197,10 @@ h3 { font-size: 1.05rem; margin-top: 36px; }
   border: 1px solid var(--ink);
 }
 .btn-call:hover { border-color: var(--gold); }
+.btn-facebook { background: #1877f2; color: #fff; }
+.btn-facebook:hover { background: #166fe5; }
+.hero-actions .btn-facebook,
+.contact-actions .btn-facebook { grid-column: 1 / -1; }
 .btn-ghost {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -731,15 +735,20 @@ legend { font-weight: 600; margin-bottom: 10px; }
   bottom: calc(12px + env(safe-area-inset-bottom));
   z-index: 18;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 8px;
   padding: 8px;
-  border-radius: 999px;
+  border-radius: 28px;
   background: rgba(255, 254, 252, 0.82);
   border: 1px solid rgba(230, 223, 211, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--shadow);
+}
+.sticky-bar .btn {
+  font-size: 0.82rem;
+  padding: 8px 6px;
+  min-width: 0;
 }
 .fab { display: none; }
 
