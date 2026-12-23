@@ -19,6 +19,7 @@ repo นี้ใช้เสิร์ฟหน้าเว็บสาธาร
 - มี 3 ภาษา TH / EN / JP, แกลเลอรีรูป, ตารางราคา, ตัวคำนวณค่าแรกเข้า, แผนที่, FAQ และปุ่ม LINE/โทรติดจอ
 - ใส่ลิงก์แอด LINE จริงแล้ว
 - ใส่เบอร์โทร 086-316-7479 แล้ว
+- ใส่อีเมลติดต่อ scapartment360@gmail.com แล้ว
 - ใส่รูปห้องและภายนอกอาคารจากประกาศ RentHub แล้ว
 - ขึ้น GitHub Pages จาก branch `deploy`
 
@@ -32,6 +33,7 @@ repo นี้ใช้เสิร์ฟหน้าเว็บสาธาร
 
 - เบอร์โทร: `contact.phoneDisplay` และ `contact.phoneTel`
 - LINE: `contact.lineUrl` และ `contact.lineId`
+- อีเมล: `contact.email`
 - มัดจำ: `pricing.depositAmount`
 - รูปห้อง: วางทับไฟล์ใน `public/images/` หรือเพิ่มรายการใน `gallery` ของ `config.js`
 

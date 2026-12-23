@@ -5,6 +5,7 @@
  * จุดที่ต้องเปลี่ยนก่อนขึ้นเว็บจริง:
  * 1) contact.phoneDisplay / contact.phoneTel
  * 2) contact.lineUrl / contact.lineId  (ตอนนี้เป็นลิงก์ LINE จริงแล้ว)
+ *    contact.email
  * 3) pricing.depositAmount  (ใส่ตัวเลข หรือคง null เพื่อโชว์ "สอบถามเพิ่มเติม")
  * 4) รูปใน public/images/ วางทับชื่อไฟล์เดิมได้เลย
  * 5) seo.siteUrl  ใส่โดเมนจริงหลัง deploy
@@ -51,6 +52,7 @@ window.SC_CONFIG = {
 
     lineUrl: "https://line.me/R/ti/p/@196jwngl",
     lineId: "@196jwngl",
+    email: "scapartment360@gmail.com",
   },
 
   seo: {

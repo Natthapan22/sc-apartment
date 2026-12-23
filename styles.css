@@ -27,6 +27,7 @@ body {
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
+#contactEmail { overflow-wrap: anywhere; }
 button, select { font: inherit; }
 .skip {
   position: absolute;
