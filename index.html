@@ -273,15 +273,87 @@
       </section>
 
       <section class="wrap reveal" id="contact">
-        <div class="contact-card">
+        <div class="section-head">
           <h2 data-i18n="contactTitle">ติดต่อสอบถาม</h2>
-          <p id="contactPhone"></p>
-          <p><a id="contactEmail" href="mailto:scapartment360@gmail.com">scapartment360@gmail.com</a></p>
-          <div class="contact-actions">
-            <a class="btn btn-line js-line" href="https://line.me/R/ti/p/@196jwngl" target="_blank" rel="noopener" data-i18n="ctaLine">แอด LINE / เช็กห้องว่าง</a>
-            <a class="btn btn-call js-tel" href="tel:0863167479" data-i18n="ctaCall">โทรเลย</a>
-          </div>
         </div>
+        <div class="contact-layout">
+          <div class="contact-info">
+            <div class="contact-email-block">
+              <p class="kicker" data-i18n="contactEmailLabel">อีเมล</p>
+              <div class="contact-email-row">
+                <a id="contactEmail" class="contact-email" href="mailto:scapartment360@gmail.com">scapartment360@gmail.com</a>
+                <button class="contact-copy" type="button" id="copyEmail" data-i18n-aria="contactCopy" aria-label="คัดลอกอีเมล">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></svg>
+                </button>
+              </div>
+            </div>
+            <a class="contact-row js-tel" href="tel:0863167479">
+              <span class="contact-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 3h3l2 5-2 1a12 12 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2z"/></svg>
+              </span>
+              <span>
+                <span class="kicker" data-i18n="contactPhoneLabel">โทรศัพท์</span>
+                <span id="contactPhone">086-316-7479</span>
+              </span>
+              <span class="contact-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-row js-line" href="https://line.me/R/ti/p/@196jwngl" target="_blank" rel="noopener">
+              <span class="contact-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 18.5 6.2 15A8 8 0 1 1 9 19.2z"/></svg>
+              </span>
+              <span>
+                <span class="kicker" data-i18n="contactLineLabel">LINE</span>
+                <span id="contactLineId">@196jwngl</span>
+              </span>
+              <span class="contact-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-row" id="contactMaps" href="https://www.google.com/maps/dir/?api=1&destination=13.161629756655485,100.92556302578474" target="_blank" rel="noopener">
+              <span class="contact-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+              </span>
+              <span>
+                <span class="kicker" data-i18n="contactMapsLabel">แผนที่</span>
+                <span data-i18n="openMaps">เปิดนำทางใน Google Maps</span>
+              </span>
+              <span class="contact-go" aria-hidden="true">↗</span>
+            </a>
+            <div class="contact-actions">
+              <a class="btn btn-line js-line" href="https://line.me/R/ti/p/@196jwngl" target="_blank" rel="noopener" data-i18n="ctaLine">แอด LINE / เช็กห้องว่าง</a>
+              <a class="btn btn-call js-tel" href="tel:0863167479" data-i18n="ctaCall">โทรเลย</a>
+            </div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <div class="contact-form-head">
+              <h3 data-i18n="contactWrite">เขียนข้อความ</h3>
+              <span class="contact-form-mail" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m4 8 8 6 8-6"/></svg>
+              </span>
+            </div>
+            <div class="contact-fields">
+              <label>
+                <span data-i18n="contactName">ชื่อ</span>
+                <input id="contactName" name="name" type="text" autocomplete="name" data-i18n-placeholder="contactNamePh" placeholder="ชื่อของคุณ" />
+              </label>
+              <label>
+                <span data-i18n="contactFrom">อีเมล</span>
+                <input id="contactFrom" name="email" type="email" autocomplete="email" data-i18n-placeholder="contactFromPh" placeholder="you@company.com" />
+              </label>
+            </div>
+            <label>
+              <span data-i18n="contactSubject">หัวข้อ (ไม่บังคับ)</span>
+              <input id="contactSubject" name="subject" type="text" data-i18n-placeholder="contactSubjectPh" placeholder="สอบถามห้องว่าง / นัดดูห้อง" />
+            </label>
+            <label>
+              <span data-i18n="contactMessage">ข้อความ</span>
+              <textarea id="contactMessage" name="message" rows="4" required data-i18n-placeholder="contactMessagePh" placeholder="พิมพ์รายละเอียดที่ต้องการสอบถาม"></textarea>
+            </label>
+            <div class="contact-form-foot">
+              <p class="note" data-i18n="contactNote">ไม่มีเซิร์ฟเวอร์ ระบบจะเปิด Gmail ในแท็บใหม่พร้อมข้อความที่กรอกไว้ ให้กดส่งเอง</p>
+              <button class="btn btn-call" type="submit" data-i18n="contactOpenGmail">เปิดใน Gmail</button>
+            </div>
+          </form>
+        </div>
+        <p class="toast" id="contactToast" hidden></p>
       </section>
     </main>
 

@@ -45,6 +45,14 @@
       var key = el.getAttribute("data-i18n");
       if (dict[lang][key]) el.textContent = dict[lang][key];
     });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-placeholder");
+      if (dict[lang][key]) el.setAttribute("placeholder", dict[lang][key]);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-aria");
+      if (dict[lang][key]) el.setAttribute("aria-label", dict[lang][key]);
+    });
     document.querySelectorAll("[data-lang]").forEach(function (btn) {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
     });
@@ -137,8 +145,9 @@
       el.setAttribute("href", "tel:" + config.contact.phoneTel);
     });
     document.getElementById("placeholderWarn").hidden = !isPlaceholderContact();
-    document.getElementById("contactPhone").textContent =
-      config.contact.phoneDisplay + " · LINE " + config.contact.lineId;
+    document.getElementById("contactPhone").textContent = config.contact.phoneDisplay;
+    document.getElementById("contactLineId").textContent = config.contact.lineId;
+    document.getElementById("contactMaps").setAttribute("href", config.maps.directionsUrl);
     var emailLink = document.getElementById("contactEmail");
     emailLink.textContent = config.contact.email;
     emailLink.setAttribute("href", "mailto:" + config.contact.email);
@@ -733,6 +742,58 @@
     if (event.key === "Escape") closeLightbox();
     if (event.key === "ArrowLeft") stepLightbox(-1);
     if (event.key === "ArrowRight") stepLightbox(1);
+  });
+
+  function showContactToast(msg) {
+    var status = document.getElementById("contactToast");
+    status.hidden = false;
+    status.textContent = msg;
+    clearTimeout(showContactToast.tid);
+    showContactToast.tid = setTimeout(function () {
+      status.hidden = true;
+    }, 2600);
+  }
+
+  document.getElementById("copyEmail").addEventListener("click", function () {
+    var email = config.contact.email;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(
+        function () {
+          showContactToast(t("contactCopied"));
+        },
+        function () {
+          showContactToast(email);
+        }
+      );
+    } else {
+      showContactToast(email);
+    }
+  });
+
+  document.getElementById("contactForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var name = document.getElementById("contactName").value.trim();
+    var from = document.getElementById("contactFrom").value.trim();
+    var subject = document.getElementById("contactSubject").value.trim() || t("contactMailSubject");
+    var message = document.getElementById("contactMessage").value.trim();
+    if (!message) {
+      showContactToast(t("contactNeedMessage"));
+      document.getElementById("contactMessage").focus();
+      return;
+    }
+    var body = [];
+    if (name) body.push(t("contactMailName") + ": " + name);
+    if (from) body.push(t("contactMailFrom") + ": " + from);
+    if (body.length) body.push("");
+    body.push(message);
+    var gmail =
+      "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+      encodeURIComponent(config.contact.email) +
+      "&su=" +
+      encodeURIComponent(subject) +
+      "&body=" +
+      encodeURIComponent(body.join("\n"));
+    window.open(gmail, "_blank", "noopener");
   });
 
   document.getElementById("sendLine").addEventListener("click", function () {

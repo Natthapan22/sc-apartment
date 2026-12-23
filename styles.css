@@ -36,7 +36,7 @@ img { max-width: 100%; height: auto; display: block; }
 [hidden] { display: none !important; }
 a { color: inherit; }
 #contactEmail { overflow-wrap: anywhere; }
-button, select { font: inherit; }
+button, select, input, textarea { font: inherit; }
 .sr-only {
   position: absolute;
   width: 1px;
@@ -590,11 +590,114 @@ legend { font-weight: 600; margin-bottom: 10px; }
   margin: 0 0 14px;
 }
 
-.contact-card {
+.contact-layout {
+  display: grid;
+  gap: 28px;
+}
+.contact-email-block { margin-bottom: 8px; }
+.contact-email-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.contact-email {
+  font-family: "Cormorant Garamond", "Noto Sans Thai", "Noto Sans JP", serif;
+  font-size: clamp(1.55rem, 4vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact-copy {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
   border: 1px solid var(--line);
-  border-radius: 28px;
-  padding: 28px 22px;
+  border-radius: 12px;
   background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.contact-copy:hover { border-color: var(--gold-line); }
+.contact-copy svg,
+.contact-ico svg,
+.contact-form-mail svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.contact-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+.contact-row .kicker { margin: 0 0 4px; }
+.contact-row span:not(.kicker):not(.contact-ico):not(.contact-go) {
+  display: block;
+  font-weight: 600;
+}
+.contact-ico { color: var(--gold-hover); display: grid; place-items: center; }
+.contact-go { color: var(--gold-hover); font-size: 1.05rem; }
+.contact-actions { margin-top: 18px; }
+.contact-form {
+  border: 1px solid var(--gold-line);
+  border-radius: 24px;
+  padding: 22px 18px;
+  background: var(--ink);
+  color: var(--ivory);
+  display: grid;
+  gap: 14px;
+}
+.contact-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.contact-form h3 { margin: 0; color: var(--ivory); }
+.contact-form-mail { color: var(--gold-num); }
+.contact-fields { display: grid; gap: 12px; }
+.contact-form label { display: grid; gap: 6px; }
+.contact-form label span {
+  color: var(--gold-num);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid rgba(223, 204, 167, 0.28);
+  border-radius: 14px;
+  background: rgba(247, 244, 238, 0.04);
+  color: var(--ivory);
+  padding: 12px 14px;
+}
+.contact-form textarea { resize: vertical; min-height: 110px; }
+.contact-form input::placeholder,
+.contact-form textarea::placeholder { color: rgba(247, 244, 238, 0.46); }
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.contact-form .note { color: rgba(247, 244, 238, 0.72); margin: 0; }
+.contact-form-foot {
+  display: grid;
+  gap: 12px;
+}
+.contact-form .btn-call {
+  justify-self: start;
+  border-color: var(--gold-line);
 }
 .site-footer {
   margin-top: 24px;
@@ -702,7 +805,7 @@ body.lb-open .scroll-progress { visibility: hidden; }
   .hero-actions { grid-template-columns: 1fr 1fr; }
   .hero-actions .btn { font-size: 0.82rem; padding: 8px 8px; }
   .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .contact-card { margin-bottom: 12px; }
+  .contact-form .btn-call { width: 100%; justify-self: stretch; }
   .perk-strip ul { gap: 6px; }
 }
 
@@ -724,6 +827,9 @@ body.lb-open .scroll-progress { visibility: hidden; }
   .amenity-grid { grid-template-columns: repeat(2, 1fr); }
   .map-frame { height: 380px; }
   .plan-layout { grid-template-columns: 1.2fr 0.8fr; align-items: start; }
+  .contact-layout { grid-template-columns: 1fr 1.05fr; align-items: start; gap: 36px; }
+  .contact-fields { grid-template-columns: 1fr 1fr; }
+  .contact-form-foot { grid-template-columns: 1fr auto; align-items: end; }
   .perk-strip ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
