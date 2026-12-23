@@ -60,6 +60,7 @@
       url: config.seo.siteUrl,
       image: absUrl(config.seo.ogImage),
       telephone: config.contact.phoneDisplay,
+      email: config.contact.email,
       address: {
         "@type": "PostalAddress",
         streetAddress: config.address.streetAddress,
@@ -98,6 +99,9 @@
     document.getElementById("placeholderWarn").hidden = !isPlaceholderContact();
     document.getElementById("contactPhone").textContent =
       config.contact.phoneDisplay + " · LINE " + config.contact.lineId;
+    var emailLink = document.getElementById("contactEmail");
+    emailLink.textContent = config.contact.email;
+    emailLink.setAttribute("href", "mailto:" + config.contact.email);
     document.getElementById("footerText").textContent =
       config.name[lang] + " · " + config.address[lang];
   }
