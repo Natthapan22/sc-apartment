@@ -4,6 +4,10 @@
   var lang = "th";
   var requested = new URLSearchParams(location.search).get("lang");
   if (requested === "en" || requested === "jp" || requested === "th") lang = requested;
+  var themeSaved = null;
+  try {
+    themeSaved = localStorage.getItem("sc-theme");
+  } catch (e) {}
   var galleryCat = "room";
   var galleryExpanded = false;
   var nearbyCat = "shop";
@@ -61,7 +65,28 @@
     setMeta("description", config.seo.description[lang]);
     setMeta("og:title", config.seo.title[lang], true);
     setMeta("og:description", config.seo.description[lang], true);
+    applyTheme(currentTheme(), false);
     moveLangPill();
+  }
+
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(theme, persist) {
+    document.documentElement.setAttribute("data-theme", theme);
+    var btn = document.getElementById("themeToggle");
+    if (btn) {
+      btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      btn.setAttribute("aria-label", t(theme === "dark" ? "themeToLight" : "themeToDark"));
+    }
+    setMeta("theme-color", theme === "dark" ? "#141210" : "#f7f4ee");
+    if (persist) {
+      try {
+        localStorage.setItem("sc-theme", theme);
+      } catch (e) {}
+      themeSaved = theme;
+    }
   }
 
   function setMeta(name, content, isProp) {
@@ -643,6 +668,17 @@
       renderAll();
     });
   });
+
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
+  });
+
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (ev) {
+      if (themeSaved === "light" || themeSaved === "dark") return;
+      applyTheme(ev.matches ? "dark" : "light", false);
+    });
+  }
 
   document.querySelectorAll(".tabs [data-cat]").forEach(function (btn) {
     btn.addEventListener("click", function () {
