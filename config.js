@@ -56,8 +56,8 @@ window.SC_CONFIG = {
   },
 
   seo: {
-    // ใส่ URL จริงหลังขึ้น GitHub Pages / Cloudflare Pages เช่น https://username.github.io/sc-apartment/
-    siteUrl: "https://natthapan22.github.io/sc-apartment/",
+    // ใส่ URL จริงหลัง deploy เช่น https://sc-apartment.onrender.com/
+    siteUrl: "https://sc-apartment.onrender.com/",
     ogImage: "public/images/og-cover.jpg",
     title: {
       th: "SC Apartment ศรีราชา | หอพักใกล้โรบินสัน ศรีราชา สัญญาสั้นได้",
