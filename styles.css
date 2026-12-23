@@ -634,6 +634,7 @@ legend { font-weight: 600; margin-bottom: 10px; }
   font-weight: 600;
 }
 .contact-ico { color: var(--gold-hover); display: grid; place-items: center; }
+#contactFacebook .contact-ico svg { fill: currentColor; stroke: none; }
 .contact-go { color: var(--gold-hover); font-size: 1.05rem; }
 .contact-actions { margin-top: 18px; }
 .contact-form {

@@ -5,7 +5,7 @@
  * จุดที่ต้องเปลี่ยนก่อนขึ้นเว็บจริง:
  * 1) contact.phoneDisplay / contact.phoneTel
  * 2) contact.lineUrl / contact.lineId  (ตอนนี้เป็นลิงก์ LINE จริงแล้ว)
- *    contact.email
+ *    contact.email / contact.facebookUrl
  * 3) pricing.depositMonths  (มัดจำเป็นจำนวนเดือนของค่าเช่า)
  * 4) รูปใน public/images/ วางทับชื่อไฟล์เดิมได้เลย
  * 5) seo.siteUrl  ใส่โดเมนจริงหลัง deploy
@@ -53,6 +53,9 @@ window.SC_CONFIG = {
     lineUrl: "https://line.me/R/ti/p/@196jwngl",
     lineId: "@196jwngl",
     email: "scapartment360@gmail.com",
+    facebookUrl:
+      "https://www.facebook.com/p/Sc%E0%B8%AD%E0%B8%9E%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%97%E0%B9%80%E0%B8%A1%E0%B9%89%E0%B8%99%E0%B8%97%E0%B9%8C-100063716401479/",
+    facebookName: "Sc.อพาร์ทเม้นท์",
   },
 
   seo: {

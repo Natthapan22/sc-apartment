@@ -89,6 +89,7 @@
       image: absUrl(config.seo.ogImage),
       telephone: config.contact.phoneDisplay,
       email: config.contact.email,
+      sameAs: [config.contact.facebookUrl],
       address: {
         "@type": "PostalAddress",
         streetAddress: config.address.streetAddress,
@@ -148,6 +149,8 @@
     document.getElementById("contactPhone").textContent = config.contact.phoneDisplay;
     document.getElementById("contactLineId").textContent = config.contact.lineId;
     document.getElementById("contactMaps").setAttribute("href", config.maps.directionsUrl);
+    document.getElementById("contactFacebook").setAttribute("href", config.contact.facebookUrl);
+    document.getElementById("contactFacebookName").textContent = config.contact.facebookName;
     var emailLink = document.getElementById("contactEmail");
     emailLink.textContent = config.contact.email;
     emailLink.setAttribute("href", "mailto:" + config.contact.email);
