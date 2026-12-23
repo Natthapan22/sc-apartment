@@ -4,7 +4,7 @@
  *
  * จุดที่ต้องเปลี่ยนก่อนขึ้นเว็บจริง:
  * 1) contact.phoneDisplay / contact.phoneTel
- * 2) contact.lineUrl / contact.lineId
+ * 2) contact.lineUrl / contact.lineId  (ตอนนี้เป็นลิงก์ LINE จริงแล้ว)
  * 3) pricing.depositAmount  (ใส่ตัวเลข หรือคง null เพื่อโชว์ "สอบถามเพิ่มเติม")
  * 4) รูปใน public/images/ วางทับชื่อไฟล์เดิมได้เลย
  * 5) seo.siteUrl  ใส่โดเมนจริงหลัง deploy
@@ -51,14 +51,8 @@ window.SC_CONFIG = {
     phoneDisplay: "086-316-7XXX",
     phoneTel: "0863167XXX", // ใส่ตัวเลขอย่างเดียว เช่น 0863167479
 
-    /**
-     * แก้ลิงก์ LINE ที่นี่
-     * placeholder: https://line.me/ti/p/~YOUR_LINE_ID
-     * จากประกาศ RentHub LINE ID คือ @993zoprx
-     * ลิงก์ OA มักเป็น https://line.me/R/ti/p/@993zoprx
-     */
-    lineUrl: "https://line.me/ti/p/~YOUR_LINE_ID",
-    lineId: "@YOUR_LINE_ID",
+    lineUrl: "https://line.me/R/ti/p/@196jwngl",
+    lineId: "@196jwngl",
   },
 
   seo: {
