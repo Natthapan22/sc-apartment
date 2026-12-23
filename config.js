@@ -214,24 +214,74 @@ window.SC_CONFIG = {
       alt: { th: "ภายในห้อง รูปที่ 3", en: "Room interior 3", jp: "室内 3" },
     },
     {
-      category: "common",
-      src: "public/images/common-01.jpg",
-      alt: { th: "พื้นที่ส่วนกลาง รูปที่ 1", en: "Common area 1", jp: "共用部 1" },
+      category: "room",
+      src: "public/images/room-04.jpg",
+      alt: { th: "ภายในห้อง รูปที่ 4", en: "Room interior 4", jp: "室内 4" },
     },
     {
-      category: "common",
-      src: "public/images/common-02.jpg",
-      alt: { th: "พื้นที่ส่วนกลาง รูปที่ 2", en: "Common area 2", jp: "共用部 2" },
+      category: "room",
+      src: "public/images/room-05.jpg",
+      alt: { th: "ภายในห้อง รูปที่ 5", en: "Room interior 5", jp: "室内 5" },
+    },
+    {
+      category: "room",
+      src: "public/images/room-06.jpg",
+      alt: { th: "ภายในห้อง รูปที่ 6", en: "Room interior 6", jp: "室内 6" },
+    },
+    {
+      category: "room",
+      src: "public/images/room-07.jpg",
+      alt: { th: "ภายในห้อง รูปที่ 7", en: "Room interior 7", jp: "室内 7" },
+    },
+    {
+      category: "room",
+      src: "public/images/room-08.jpg",
+      alt: { th: "ภายในห้อง รูปที่ 8", en: "Room interior 8", jp: "室内 8" },
+    },
+    {
+      category: "room",
+      src: "public/images/room-09.jpg",
+      alt: { th: "ภายในห้อง รูปที่ 9", en: "Room interior 9", jp: "室内 9" },
+    },
+    {
+      category: "room",
+      src: "public/images/room-10.jpg",
+      alt: { th: "ภายในห้อง รูปที่ 10", en: "Room interior 10", jp: "室内 10" },
+    },
+    {
+      category: "room",
+      src: "public/images/room-11.jpg",
+      alt: { th: "ภายในห้อง รูปที่ 11", en: "Room interior 11", jp: "室内 11" },
+    },
+    {
+      category: "room",
+      src: "public/images/room-12.jpg",
+      alt: { th: "ภายในห้อง รูปที่ 12", en: "Room interior 12", jp: "室内 12" },
+    },
+    {
+      category: "room",
+      src: "public/images/room-13.jpg",
+      alt: { th: "ภายในห้อง รูปที่ 13", en: "Room interior 13", jp: "室内 13" },
+    },
+    {
+      category: "room",
+      src: "public/images/room-14.jpg",
+      alt: { th: "ภายในห้อง รูปที่ 14", en: "Room interior 14", jp: "室内 14" },
+    },
+    {
+      category: "room",
+      src: "public/images/room-15.jpg",
+      alt: { th: "ภายในห้อง รูปที่ 15", en: "Room interior 15", jp: "室内 15" },
+    },
+    {
+      category: "room",
+      src: "public/images/room-16.jpg",
+      alt: { th: "ภายในห้อง รูปที่ 16", en: "Room interior 16", jp: "室内 16" },
     },
     {
       category: "exterior",
       src: "public/images/exterior-01.jpg",
-      alt: { th: "ภายนอกอาคาร รูปที่ 1", en: "Building exterior 1", jp: "外観 1" },
-    },
-    {
-      category: "exterior",
-      src: "public/images/exterior-02.jpg",
-      alt: { th: "ภายนอกอาคาร รูปที่ 2", en: "Building exterior 2", jp: "外観 2" },
+      alt: { th: "ภายนอกอาคาร SC Apartment", en: "SC Apartment building exterior", jp: "SCアパートメント外観" },
     },
   ],
 
