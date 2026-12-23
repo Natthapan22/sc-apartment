@@ -7,8 +7,9 @@ repo นี้ใช้เสิร์ฟหน้าเว็บสาธาร
 
 ## ลิงก์
 
-- หน้าเว็บ: https://natthapan22.github.io/sc-apartment/
+- หน้าเว็บ: https://sc-apartment.onrender.com/
 - Repo นี้: https://github.com/Natthapan22/sc-apartment
+- Render: https://dashboard.render.com/web/srv-dclnbsnlot8c73fsvsag
 - แอด LINE: https://line.me/R/ti/p/@196jwngl
 
 ## สิ่งที่ทำไปแล้ว
@@ -22,10 +23,11 @@ repo นี้ใช้เสิร์ฟหน้าเว็บสาธาร
 - ใส่อีเมลติดต่อ scapartment360@gmail.com แล้ว
 - ใส่รูปห้องและภายนอกอาคารจากประกาศ RentHub แล้ว
 - ขึ้น GitHub Pages จาก branch `deploy`
+- ย้ายหน้าเว็บไปเสิร์ฟที่ Render จาก branch `main`
 
 ## ยังค้างอยู่
 
-- ยังไม่มีโดเมนของตัวเอง จึงยังใช้ URL ที่มี `github.io`
+- ยังไม่มีโดเมนของตัวเอง จึงยังใช้ URL `onrender.com`
 
 ## แก้ข้อมูลหอ
 
@@ -37,12 +39,12 @@ repo นี้ใช้เสิร์ฟหน้าเว็บสาธาร
 - มัดจำ: `pricing.depositAmount`
 - รูปห้อง: วางทับไฟล์ใน `public/images/` หรือเพิ่มรายการใน `gallery` ของ `config.js`
 
-ถ้าจะขึ้นเว็บใหม่ ให้ push ไปที่ branch `deploy`
+Render ดึงจาก branch `main` อัตโนมัติ
 
 ## รันดูบนเครื่อง
 
 ```bash
-python3 -m http.server 4173
+npm start
 ```
 
-แล้วเปิด http://127.0.0.1:4173
+แล้วเปิด http://127.0.0.1:10000

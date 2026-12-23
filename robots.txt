@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://natthapan22.github.io/sc-apartment/sitemap.xml
+Sitemap: https://sc-apartment.onrender.com/sitemap.xml
