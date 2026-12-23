@@ -5,6 +5,7 @@
   var requested = new URLSearchParams(location.search).get("lang");
   if (requested === "en" || requested === "jp" || requested === "th") lang = requested;
   var galleryCat = "room";
+  var galleryExpanded = false;
   var nearbyCat = "shop";
   var planZone = "sleep";
   var viewTime = "";
@@ -12,7 +13,6 @@
   var visiblePhotos = [];
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var lastQuote = { rent: 0, advance: 0, total: 0 };
-  var counted = false;
   var touchX = 0;
   var videoReady = false;
 
@@ -151,18 +151,16 @@
     if (rooms[0]) {
       document.getElementById("heroPhoto").alt = rooms[0].alt[lang];
     }
-    if (rooms[1]) {
-      document.getElementById("heroPhotoSub").alt = rooms[1].alt[lang];
-    }
   }
 
   function renderGallery() {
     visiblePhotos = config.gallery.filter(function (item) {
       return item.category === galleryCat;
     });
+    var shown = galleryExpanded ? visiblePhotos : visiblePhotos.slice(0, 6);
     var grid = document.getElementById("galleryGrid");
     grid.innerHTML = "";
-    visiblePhotos.forEach(function (item, index) {
+    shown.forEach(function (item, index) {
       var btn = document.createElement("button");
       btn.type = "button";
       if (index === 0) btn.className = "is-feature";
@@ -178,6 +176,13 @@
       });
       grid.appendChild(btn);
     });
+    var more = document.getElementById("galleryMore");
+    if (visiblePhotos.length > 6 && !galleryExpanded) {
+      more.hidden = false;
+      more.textContent = t("galleryMore").replace("{n}", String(visiblePhotos.length));
+    } else {
+      more.hidden = true;
+    }
     moveTabPill();
   }
 
@@ -562,23 +567,27 @@
     });
   }
 
-  function countUp() {
-    if (counted) return;
-    counted = true;
-    document.querySelectorAll("[data-count]").forEach(function (el) {
-      var target = Number(el.getAttribute("data-count"));
-      if (reduceMotion) {
-        el.textContent = String(target);
-        return;
-      }
-      var start = performance.now();
-      function tick(now) {
-        var p = Math.min(1, (now - start) / 900);
-        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
+  function setFloatBar(show) {
+    document.querySelectorAll(".sticky-bar, .fab").forEach(function (el) {
+      el.classList.toggle("is-shown", show);
     });
+  }
+
+  function setupFloatBar() {
+    var heroCta = document.querySelector(".hero-actions");
+    if (!heroCta || !("IntersectionObserver" in window)) {
+      setFloatBar(true);
+      return;
+    }
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          setFloatBar(!entry.isIntersecting);
+        });
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(heroCta);
   }
 
   function setupReveal() {
@@ -587,7 +596,6 @@
       nodes.forEach(function (el) {
         el.classList.add("is-in");
       });
-      countUp();
       return;
     }
     var io = new IntersectionObserver(
@@ -595,7 +603,6 @@
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-in");
-          if (entry.target.id === "heroStats" || entry.target.closest("#top")) countUp();
           io.unobserve(entry.target);
         });
       },
@@ -637,11 +644,17 @@
   document.querySelectorAll(".tabs [data-cat]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       galleryCat = btn.getAttribute("data-cat");
+      galleryExpanded = false;
       document.querySelectorAll(".tabs [data-cat]").forEach(function (tab) {
         tab.setAttribute("aria-selected", tab === btn ? "true" : "false");
       });
       renderGallery();
     });
+  });
+
+  document.getElementById("galleryMore").addEventListener("click", function () {
+    galleryExpanded = true;
+    renderGallery();
   });
 
   document.getElementById("contractPills").addEventListener("click", function (event) {
@@ -725,8 +738,10 @@
   document.getElementById("sendLine").addEventListener("click", function () {
     var text = lineSummary();
     var status = document.getElementById("copyStatus");
+    var lineHref =
+      "https://line.me/R/oaMessage/" + config.contact.lineId + "/?" + encodeURIComponent(text);
     var openLine = function () {
-      window.open(config.contact.lineUrl, "_blank", "noopener");
+      window.open(lineHref, "_blank", "noopener");
     };
     function showToast(msg) {
       status.hidden = false;
@@ -761,7 +776,7 @@
 
   renderAll();
   setupReveal();
+  setupFloatBar();
   updateProgress();
   updateSpy();
-  countUp();
 })();
