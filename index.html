@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SC Apartment ศรีราชา | หอพักใกล้โรบินสัน ศรีราชา สัญญาสั้นได้</title>
+    <meta
+      name="description"
+      content="อพาร์ทเม้นท์ ศรีราชา ห้องสตูดิโอ 35 ตร.ม. ใกล้โรบินสัน ศรีราชา 910 ม. รับสัญญาสั้น 1–6 เดือน ฟรี Wi-Fi ใกล้ ม.เกษตร ศรีราชา"
+    />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://natthapan22.github.io/sc-apartment/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="th_TH" />
+    <meta property="og:title" content="SC Apartment ศรีราชา | หอพักใกล้โรบินสัน ศรีราชา" />
+    <meta
+      property="og:description"
+      content="ห้องสตูดิโอ 35 ตร.ม. ใกล้โรบินสัน ศรีราชา 910 ม. รับสัญญาสั้น 1–6 เดือน ฟรี Wi-Fi"
+    />
+    <meta property="og:image" content="https://natthapan22.github.io/sc-apartment/public/images/og-cover.jpg" />
+    <meta property="og:url" content="https://natthapan22.github.io/sc-apartment/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="public/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json" id="jsonld"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-i18n="skip">ข้ามไปเนื้อหา</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="#top" id="brandName">SC Apartment ศรีราชา</a>
+        <nav class="nav" aria-label="หน้าหลัก">
+          <a href="#gallery" data-i18n="navGallery">รูปห้อง</a>
+          <a href="#price" data-i18n="navPrice">ราคา</a>
+          <a href="#calc" data-i18n="navCalc">คำนวณ</a>
+          <a href="#map" data-i18n="navMap">แผนที่</a>
+          <a href="#faq" data-i18n="navFaq">คำถาม</a>
+        </nav>
+        <div class="lang" role="group" aria-label="ภาษา">
+          <button type="button" data-lang="th" aria-pressed="true">TH</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="jp" aria-pressed="false">JP</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" id="top">
+        <div class="hero-card">
+          <p class="kicker" data-i18n="heroKicker">อพาร์ทเม้นท์ ศรีราชา</p>
+          <h1 data-i18n="heroTitle">ห้องใหญ่ 35 ตร.ม. ใกล้โรบินสัน ศรีราชา</h1>
+          <p class="lead" data-i18n="heroLead">หอพักสัญญาสั้น ศรีราชา · ฟรี Wi-Fi · หอพักใกล้ ม.เกษตร ศรีราชา</p>
+          <div class="pills">
+            <span class="pill" data-i18n="pillSize">ห้องใหญ่ 35 ตร.ม.</span>
+            <span class="pill" data-i18n="pillRobinson">ใกล้โรบินสัน ศรีราชา 910 ม.</span>
+            <span class="pill" data-i18n="pillShort">รับสัญญาสั้น 1–6 เดือน</span>
+            <span class="pill" data-i18n="pillWifi">เน็ตฟรี</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-line js-line" href="https://line.me/ti/p/~YOUR_LINE_ID" target="_blank" rel="noopener" data-i18n="ctaLine">แอด LINE สอบถาม/นัดดูห้อง</a>
+            <a class="btn btn-call js-tel" href="tel:0863167XXX" data-i18n="ctaCall">โทรเลย</a>
+          </div>
+          <p class="warn" id="placeholderWarn" hidden data-i18n="placeholderWarn"></p>
+        </div>
+      </section>
+
+      <section class="wrap" id="gallery">
+        <div class="panel">
+          <h2 data-i18n="galleryTitle">แกลเลอรีรูปห้องพัก</h2>
+          <p class="note" data-i18n="galleryNote"></p>
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" data-cat="room" aria-selected="true" data-i18n="tabRoom">ภายในห้อง</button>
+            <button type="button" role="tab" data-cat="common" aria-selected="false" data-i18n="tabCommon">พื้นที่ส่วนกลาง</button>
+            <button type="button" role="tab" data-cat="exterior" aria-selected="false" data-i18n="tabExterior">ภายนอกอาคาร</button>
+          </div>
+          <div class="grid" id="galleryGrid"></div>
+        </div>
+      </section>
+
+      <section class="wrap" id="price">
+        <div class="panel">
+          <h2 data-i18n="priceTitle">ราคาและเงื่อนไข</h2>
+          <div class="price-grid" id="priceGrid"></div>
+          <h3 data-i18n="amenities">สิ่งอำนวยความสะดวก</h3>
+          <div class="chips" id="amenityList"></div>
+          <h3 data-i18n="nearby">สถานที่ใกล้เคียง</h3>
+          <div class="near-grid" id="nearList"></div>
+        </div>
+      </section>
+
+      <section class="wrap" id="calc">
+        <div class="panel">
+          <h2 data-i18n="calcTitle">คำนวณค่าแรกเข้า</h2>
+          <p class="note" data-i18n="calcLead"></p>
+          <form class="calc-form" id="calcForm">
+            <label>
+              <span data-i18n="contract">ระยะสัญญา</span>
+              <select id="contractSelect">
+                <option value="1" data-i18n="month1">1 เดือน</option>
+                <option value="3" data-i18n="month3">3 เดือน</option>
+                <option value="6" data-i18n="month6">6 เดือน</option>
+                <option value="12" data-i18n="yearContract">1 ปี</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="roomLevel">ระดับห้อง</span>
+              <select id="levelSelect"></select>
+            </label>
+          </form>
+          <div class="result" id="calcResult"></div>
+          <button class="btn btn-line" type="button" id="sendLine" data-i18n="sendLine">ส่งรายละเอียดนี้สอบถามทาง LINE</button>
+          <p class="note" id="copyStatus" hidden></p>
+        </div>
+      </section>
+
+      <section class="wrap" id="map">
+        <div class="panel">
+          <h2 data-i18n="mapTitle">แผนที่และการเดินทาง</h2>
+          <p id="addressText"></p>
+          <iframe
+            class="map-frame"
+            id="mapFrame"
+            title="Google Maps"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=13.161629756655485,100.92556302578474&z=16&output=embed"
+          ></iframe>
+          <p style="margin-top:12px">
+            <a class="btn btn-ghost" id="mapsLink" href="https://www.google.com/maps/dir/?api=1&destination=13.161629756655485,100.92556302578474" target="_blank" rel="noopener" data-i18n="openMaps">เปิดนำทางใน Google Maps</a>
+          </p>
+          <div class="near-grid" id="travelList"></div>
+        </div>
+      </section>
+
+      <section class="wrap" id="faq">
+        <div class="panel">
+          <h2 data-i18n="faqTitle">คำถามที่พบบ่อย</h2>
+          <div id="faqList"></div>
+        </div>
+      </section>
+
+      <section class="wrap" id="contact">
+        <div class="panel">
+          <h2 data-i18n="contactTitle">ติดต่อสอบถาม</h2>
+          <p id="contactPhone"></p>
+          <div class="contact-actions">
+            <a class="btn btn-line js-line" href="https://line.me/ti/p/~YOUR_LINE_ID" target="_blank" rel="noopener" data-i18n="ctaLine">แอด LINE สอบถาม/นัดดูห้อง</a>
+            <a class="btn btn-call js-tel" href="tel:0863167XXX" data-i18n="ctaCall">โทรเลย</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p id="footerText">SC Apartment ศรีราชา</p>
+    </footer>
+
+    <div class="sticky-bar">
+      <a class="btn btn-line js-line" href="https://line.me/ti/p/~YOUR_LINE_ID" target="_blank" rel="noopener" data-i18n="stickyLine">แอด LINE</a>
+      <a class="btn btn-call js-tel" href="tel:0863167XXX" data-i18n="stickyCall">โทรทันที</a>
+    </div>
+    <div class="fab">
+      <a class="btn btn-line js-line" href="https://line.me/ti/p/~YOUR_LINE_ID" target="_blank" rel="noopener" data-i18n="stickyLine">แอด LINE</a>
+      <a class="btn btn-call js-tel" href="tel:0863167XXX" data-i18n="stickyCall">โทรทันที</a>
+    </div>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button class="icon-btn lb-close" type="button" id="lbClose" aria-label="ปิด">×</button>
+      <button class="icon-btn lb-prev" type="button" id="lbPrev" aria-label="รูปก่อนหน้า">‹</button>
+      <img id="lbImage" alt="" />
+      <button class="icon-btn lb-next" type="button" id="lbNext" aria-label="รูปถัดไป">›</button>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="i18n.js"></script>
+    <script src="calc.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
