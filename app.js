@@ -220,13 +220,6 @@
     openLightbox(lightboxIndex);
   }
 
-  function nearbyMeters(place) {
-    var label = (place.distanceLabel && (place.distanceLabel.th || place.distanceLabel.en)) || "";
-    var n = parseFloat(String(label).replace(",", "."));
-    if (!isFinite(n)) return 0;
-    return /กม|km/i.test(label) ? n * 1000 : n;
-  }
-
   function renderPrice() {
     var depositText =
       Number(config.pricing.depositMonths) > 0
@@ -239,7 +232,7 @@
     html += stat(t("yearly"), t("yearlyRange"));
     html += stat(
       t("shortTerm"),
-      t("month1") + " " + money(config.pricing.shortTerm[1]) + " · " + t("month3") + " " + money(config.pricing.shortTerm[3]) + " · " + t("month6") + " " + money(config.pricing.shortTerm[6]),
+      t("month1") + " " + money(config.pricing.shortTerm[1]) + "<br>" + t("month3") + " " + money(config.pricing.shortTerm[3]) + "<br>" + t("month6") + " " + money(config.pricing.shortTerm[6]),
       true
     );
     html += stat(t("advance"), t("advanceValue"));
@@ -270,19 +263,14 @@
   }
 
   function nearbyHtml(places) {
-    var meters = places.map(nearbyMeters);
-    var maxM = Math.max.apply(null, meters.concat([1]));
     return places
-      .map(function (place, i) {
-        var width = Math.max(12, Math.round((meters[i] / maxM) * 100));
+      .map(function (place) {
         return (
           '<article class="near-item"><header><b>' +
           place.name[lang] +
           '</b><span class="dist">' +
           place.distanceLabel[lang] +
-          '</span></header><div class="meter"><i style="width:' +
-          width +
-          '%"></i></div><p class="note">' +
+          '</span></header><p class="note">' +
           place.time[lang] +
           "</p></article>"
         );

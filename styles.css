@@ -439,6 +439,7 @@ section { padding: 56px 0; scroll-margin-top: calc(var(--header) + 16px); scroll
 .stat:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 .stat span { color: var(--muted); font-size: 0.86rem; }
 .stat b { display: block; font-size: 1.12rem; margin-top: 4px; }
+.stat.is-short b { font-size: 1.02rem; line-height: 1.45; }
 .stat.is-short {
   border-color: var(--gold-line);
   background: var(--gold-tint);
@@ -489,18 +490,6 @@ section { padding: 56px 0; scroll-margin-top: calc(var(--header) + 16px); scroll
 }
 .near-item b { font-size: 1rem; }
 .near-item .dist { color: var(--gold-hover); font-weight: 600; font-size: 1.2rem; }
-.meter {
-  height: 4px;
-  background: #ece7dc;
-  border-radius: 999px;
-  overflow: hidden;
-}
-.meter > i {
-  display: block;
-  height: 100%;
-  background: var(--forest);
-  border-radius: inherit;
-}
 
 .calc-form { display: grid; gap: 18px; }
 fieldset { border: 0; margin: 0; padding: 0; }
@@ -610,8 +599,8 @@ legend { font-weight: 600; margin-bottom: 10px; }
 }
 .contact-copy {
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--paper);
@@ -796,6 +785,13 @@ body.lb-open .scroll-progress { visibility: hidden; }
 }
 
 @media (max-width: 799px) {
+  .brand {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    font-size: 1.02rem;
+    line-height: 1.25;
+  }
   h1 { font-size: 1.48rem; }
   .lead { margin-bottom: 12px; font-size: 0.92rem; }
   .hero { gap: 12px; padding-bottom: 20px; }
@@ -835,6 +831,7 @@ body.lb-open .scroll-progress { visibility: hidden; }
 @media (min-width: 800px) and (max-width: 1099px) {
   .nav { gap: 10px; }
   .nav a { font-size: 0.82rem; }
+  .hero-actions { grid-template-columns: 1fr; }
 }
 
 @media (min-width: 981px) {
@@ -845,7 +842,7 @@ body.lb-open .scroll-progress { visibility: hidden; }
 @media (min-width: 1280px) {
   body { padding-bottom: 32px; }
   .sticky-bar { display: none; }
-  .wrap { width: min(1120px, calc(100% - 80px)); }
+  .wrap { width: min(1120px, calc(100% - 80px)); padding-right: 96px; }
   .fab {
     display: grid;
     gap: 10px;
@@ -856,7 +853,6 @@ body.lb-open .scroll-progress { visibility: hidden; }
   }
   .site-footer { padding-bottom: 48px; }
   .fab .btn { min-width: 148px; box-shadow: var(--shadow); }
-  .hero-stats { padding-right: 168px; }
   .toast { bottom: 24px; }
 }
 
