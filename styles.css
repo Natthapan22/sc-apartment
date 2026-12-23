@@ -942,10 +942,9 @@ body.lb-open .scroll-progress { visibility: hidden; }
   .amenity-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1520px) {
   body { padding-bottom: 32px; }
   .sticky-bar { display: none; }
-  .wrap { width: min(1120px, calc(100% - 80px)); padding-right: 196px; }
   .fab {
     display: grid;
     gap: 6px;
